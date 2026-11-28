@@ -1,0 +1,4 @@
+Time: 49.228 ms
+Time: 14.781 ms
+Time: 18.554 ms
+Time: 7.458 ms

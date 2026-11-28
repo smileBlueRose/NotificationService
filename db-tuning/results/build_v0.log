@@ -1,0 +1,27 @@
+NOTICE:  database "golden_v0" does not exist, skipping
+Time: 2.992 ms
+Time: 10.169 ms
+Time: 3.241 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.326 ms
+Time: 1509.536 ms (00:01.510)
+Time: 18552.209 ms (00:18.552)
+Time: 19080.559 ms (00:19.081)
+Time: 47427.630 ms (00:47.428)
+Time: 197558.083 ms (03:17.558)
+Time: 14243.578 ms (00:14.244)
+      relname      | n_live_tup | total_size 
+-------------------+------------+------------
+ notifications     |   26423846 | 6074 MB
+ accepted_events   |   15552106 | 1385 MB
+ seed_events       |   15551974 | 894 MB
+ recipient_devices |    1548016 | 626 MB
+ recipients        |    1290000 | 112 MB
+(5 rows)
+
+Time: 3.602 ms
+NOTICE:  database "notifications" does not exist, skipping

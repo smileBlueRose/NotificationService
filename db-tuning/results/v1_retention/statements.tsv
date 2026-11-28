@@ -1,0 +1,15 @@
+466246	0.036	39.552	INSERT INTO notifications (notification_id, event_id, channel, target, status, created_at) VALUES (($1::text || $2::text
+609588	0.021	44.142	UPDATE notifications SET status = $4, attempts = $5, last_error = $6, sent_at = now() WHERE notification_id = ($1::text 
+358880	0.022	41.808	INSERT INTO accepted_events (event_id) VALUES (($1::text || $2::text)::uuid) ON CONFLICT (event_id, accepted_at) DO NOTH
+358880	0.021	41.376	SELECT EXISTS (SELECT $3 FROM accepted_events WHERE event_id = ($1::text || $2::text)::uuid AND accepted_at > now() - in
+640292	0.009	43.747	SELECT status FROM notifications WHERE notification_id = ($1::text || $2::text)::uuid AND created_at = $3
+358922	0.013	35.253	SELECT recipient_id, email, email_enabled, push_enabled, locale FROM recipients WHERE recipient_id = $1
+143342	0.032	39.569	INSERT INTO notifications (notification_id, event_id, channel, target, status, created_at) VALUES (($1::text || $2::text
+358922	0.012	29.970	SELECT device_token, platform FROM recipient_devices WHERE recipient_id = $1
+1	724.984	724.984	SELECT (SELECT count(*) FROM notifications WHERE created_at >= $1 AND created_at < $2::date + $3) + (SELECT count(*) FRO
+30704	0.021	7.776	UPDATE notifications SET status = $4, attempts = $5, last_error = $6 WHERE notification_id = ($1::text || $2::text)::uui
+1	48.677	48.677	ALTER TABLE notifications DETACH PARTITION notifications_20261030 CONCURRENTLY
+1	17.257	17.257	ALTER TABLE accepted_events DETACH PARTITION accepted_events_20261030 CONCURRENTLY
+1	4.376	4.376	DROP TABLE notifications_20261030
+1	0.801	0.801	DROP TABLE accepted_events_20261030
+1	0.292	0.292	SELECT coalesce(sum(n_dead_tup), $1) FROM pg_stat_user_tables WHERE relname LIKE $2 OR relname LIKE $3

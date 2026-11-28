@@ -1,0 +1,15 @@
+234341	0.035	32.066	INSERT INTO notifications (notification_id, event_id, channel, target, status, created_at) VALUES (($1::text || $2::text
+306048	0.020	36.099	UPDATE notifications SET status = $4, attempts = $5, last_error = $6, sent_at = now() WHERE notification_id = ($1::text 
+180013	0.022	36.306	INSERT INTO accepted_events (event_id) VALUES (($1::text || $2::text)::uuid) ON CONFLICT (event_id, accepted_at) DO NOTH
+180013	0.020	30.689	SELECT EXISTS (SELECT $3 FROM accepted_events WHERE event_id = ($1::text || $2::text)::uuid AND accepted_at > now() - in
+180032	0.014	14.646	SELECT recipient_id, email, email_enabled, push_enabled, locale FROM recipients WHERE recipient_id = $1
+321271	0.008	2.730	SELECT status FROM notifications WHERE notification_id = ($1::text || $2::text)::uuid AND created_at = $3
+180032	0.013	19.762	SELECT device_token, platform FROM recipient_devices WHERE recipient_id = $1
+71707	0.032	35.274	INSERT INTO notifications (notification_id, event_id, channel, target, status, created_at) VALUES (($1::text || $2::text
+15223	0.021	10.105	UPDATE notifications SET status = $4, attempts = $5, last_error = $6 WHERE notification_id = ($1::text || $2::text)::uui
+1	0.122	0.122	SELECT pg_stat_statements_reset()
+1	0.012	0.012	SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), $1)
+32	0.000	0.001	BEGIN
+32	0.000	0.001	COMMIT
+2	0.005	0.005	SELECT num_timed || $1 || num_requested FROM pg_stat_checkpointer
+1	0.005	0.005	SELECT pg_current_wal_lsn()

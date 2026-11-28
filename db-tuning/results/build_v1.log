@@ -1,0 +1,3 @@
+NOTICE:  relation "recipients" already exists, skipping
+NOTICE:  relation "recipient_devices" already exists, skipping
+NOTICE:  relation "recipient_devices_recipient_id_idx" already exists, skipping

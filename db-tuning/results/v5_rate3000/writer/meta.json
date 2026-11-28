@@ -1,0 +1,1 @@
+{"read_host": "sis3-replica", "events": 3000, "duration": 60, "scripts": ["api_accept", "deliver"]}

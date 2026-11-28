@@ -1,0 +1,319 @@
+v0_closed: 4592.6 events/s, WAL 2329 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         4588.1     0.98      2.3    23.26    96.91
+process_deliver    4592.6     3.47    22.75     33.8   152.37
+v0_rate3000: 3009.0 events/s, WAL 1245 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2990.2     0.48     0.72     1.62    88.21
+process_deliver    3009.0     1.58     2.32     3.83   133.67
+v1_closed: 3095.9 events/s, WAL 1256 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         3111.0     1.24     7.97    30.95    97.14
+process_deliver    3095.9     4.51    31.96    40.93    147.2
+v1_rate3000: 3000.5 events/s, WAL 1254 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         3000.2     0.55    31.42   117.34   189.92
+process_deliver    3000.5      1.9    37.41   123.38   195.91
+v2_closed: 5009.2 events/s, WAL 2271 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         5009.6      0.9     1.83    24.07   104.94
+process_deliver    5009.2     3.09    21.93    34.38   157.06
+v2_rate3000: 2997.4 events/s, WAL 1246 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2993.9     0.46     0.65     0.89    23.64
+process_deliver    2997.4     1.46     2.04      2.7    50.78
+v3_closed: 5598.5 events/s, WAL 2211 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         5613.3     0.39      1.0    10.35     46.5
+process_deliver    5598.5     2.89    24.77    35.61   160.59
+v3_rate3000: 3007.5 events/s, WAL 1244 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2998.4     0.23     0.42     0.64    17.45
+process_deliver    3007.5     1.04     1.46     1.84   105.63
+v0_retention: 2658.0 events/s, WAL 21793 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2656.7 18223.28 27448.56 27749.74 27959.71
+process_deliver    2658.0 18254.52 27447.36 27749.16 27964.92
+retention: 1399282 rows in 24.94 s, dead tuples 1412481, VACUUM 61.6 s
+  during deletion api_accept       p95 23834.27  p99 25603.98 ms
+  during deletion process_deliver  p95 23599.54  p99 25577.04 ms
+v1_retention: 2991.0 events/s, WAL 1260 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2990.7     0.58   117.34    406.3    529.9
+process_deliver    2991.0     1.96   122.22   410.33   535.49
+retention: 1399282 rows in 0.3 s, dead tuples 10644, VACUUM 0 s
+  during deletion api_accept       p95 418.71  p99 425.53 ms
+  during deletion process_deliver  p95 426.56  p99 431.16 ms
+v0_closed_c180: 3558.9 events/s, WAL 1270 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         3557.9     6.67    40.74    51.15   488.79
+process_deliver    3558.9    38.94    75.84    94.29    686.8
+v0_rate3000_c180: 2973.2 events/s, WAL 1286 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2957.1     0.58   180.88   266.32   407.24
+process_deliver    2973.2     1.89   211.44   298.51   573.42
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 103 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 47 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 20 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 163 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 105 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: client 21 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 166 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 49 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: pgbench: client 22 aborted in command 13 (SQL) of script 1; SQL command send failed
+error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 108 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 50 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 167 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 168 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 58 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 113 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 30 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 169 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 31 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 114 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 59 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 62 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 32 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 172 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 115 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 63 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 33 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 116 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 177 aborted in command 11 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 64 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 34 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 178 aborted in command 3 (SQL) of script 0; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 117 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 65 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 35 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 179 aborted in command 3 (SQL) of script 0; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 120 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: client 161 script 1 aborted in command 13 query 0: FATAL:  query_wait_timeout
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 66 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 121 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 38 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 176 aborted in command 13 (SQL) of script 1; SQL command send failed
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 124 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: client 146 aborted in command 27 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 44 aborted in command 3 (SQL) of script 0; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 73 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: client 143 script 1 aborted in command 27 query 0: FATAL:  query_wait_timeout
+pgbench: error: client 10 script 1 aborted in command 13 query 0: FATAL:  query_wait_timeout
+pgbench: error: client 43 script 0 aborted in command 3 query 0: FATAL:  query_wait_timeout
+pgbench: error: client 101 script 1 aborted in command 13 query 0: FATAL:  query_wait_timeout
+pgbench: error: client 71 script 1 aborted in command 13 query 0: FATAL:  query_wait_timeout
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 134 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 88 aborted in command 13 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 160 aborted in command 38 (SQL) of script 1; SQL command send failed
+pgbench: error: FATAL:  query_wait_timeout
+server closed the connection unexpectedly
+	This probably means the server terminated abnormally
+	before or while processing the request.
+pgbench: error: client 4 aborted in command 38 (SQL) of script 1; SQL command send failed
+pgbench: error: client 2 script 1 aborted in command 33 query 0: FATAL:  query_wait_timeout
+NOTICE:  No server connection available in postgres backend, client being queued
+pgbench: error: client 157 script 1 aborted in command 38 query 0: FATAL:  query_wait_timeout
+pgbench: error: Run was aborted; the above results are incomplete.

@@ -1,0 +1,15 @@
+318958	0.195	895.268	SELECT device_token, platform FROM recipient_devices WHERE recipient_id = $1
+415317	0.137	327.563	INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES (($1::text || $2::text)::uuid, ($3
+318958	0.090	38.055	SELECT recipient_id, email, email_enabled, push_enabled, locale FROM recipients WHERE recipient_id = $1
+318809	0.079	216.714	SELECT EXISTS (SELECT $3 FROM accepted_events WHERE event_id = ($1::text || $2::text)::uuid)
+542263	0.044	716.050	UPDATE notifications SET status = $3, attempts = $4, last_error = $5, sent_at = now() WHERE notification_id = ($1::text 
+1	19239.914	19239.914	DELETE FROM notifications WHERE created_at >= $1::date AND created_at < $2::date + $3
+126946	0.108	894.449	INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES (($1::text || $2::text)::uuid, ($3
+318809	0.035	261.391	INSERT INTO accepted_events (event_id) VALUES (($1::text || $2::text)::uuid) ON CONFLICT (event_id) DO NOTHING
+569499	0.014	86.385	SELECT status FROM notifications WHERE notification_id = ($1::text || $2::text)::uuid
+1	7034.142	7034.142	SELECT (SELECT count(*) FROM notifications WHERE created_at >= $1 AND created_at < $2::date + $3) + (SELECT count(*) FRO
+1	5065.773	5065.773	DELETE FROM accepted_events WHERE accepted_at >= $1::date AND accepted_at < $2::date + $3
+27236	0.036	93.328	UPDATE notifications SET status = $3, attempts = $4, last_error = $5 WHERE notification_id = ($1::text || $2::text)::uui
+1	0.152	0.152	SELECT coalesce(sum(n_dead_tup), $1) FROM pg_stat_user_tables WHERE relname LIKE $2 OR relname LIKE $3
+1	0.093	0.093	SELECT pg_stat_statements_reset()
+1	0.028	0.028	SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), $1)
