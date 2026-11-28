@@ -1,0 +1,130 @@
+=== api: idempotency check
+ exists 
+--------
+ t
+(1 row)
+
+                                                                                           QUERY PLAN                                                                                           
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=4.18..4.19 rows=1 width=1) (actual time=0.008..0.008 rows=1.00 loops=1)
+   Buffers: shared hit=6
+   InitPlan 1
+     ->  Append  (cost=0.00..137.90 rows=33 width=0) (actual time=0.008..0.008 rows=1.00 loops=1)
+           Buffers: shared hit=6
+           Subplans Removed: 30
+           ->  Index Only Scan using accepted_events_20261127_pkey on accepted_events_20261127 accepted_events_1  (cost=0.43..4.45 rows=1 width=0) (actual time=0.005..0.005 rows=0.00 loops=1)
+                 Index Cond: ((event_id = 'f245452d-4703-4290-b0e7-9b9fcc9d1777'::uuid) AND (accepted_at > (now() - '1 day'::interval)))
+                 Heap Fetches: 0
+                 Index Searches: 1
+                 Buffers: shared hit=3
+           ->  Index Only Scan using accepted_events_20261128_pkey on accepted_events_20261128 accepted_events_2  (cost=0.29..4.31 rows=1 width=0) (actual time=0.002..0.002 rows=1.00 loops=1)
+                 Index Cond: ((event_id = 'f245452d-4703-4290-b0e7-9b9fcc9d1777'::uuid) AND (accepted_at > (now() - '1 day'::interval)))
+                 Heap Fetches: 0
+                 Index Searches: 1
+                 Buffers: shared hit=3
+           ->  Seq Scan on accepted_events_20261129 accepted_events_3  (cost=0.00..0.00 rows=1 width=0) (never executed)
+                 Filter: ((event_id = 'f245452d-4703-4290-b0e7-9b9fcc9d1777'::uuid) AND (accepted_at > (now() - '1 day'::interval)))
+ Planning:
+   Buffers: shared hit=2
+ Planning Time: 0.294 ms
+ Execution Time: 0.023 ms
+(22 rows)
+
+=== api: save event_id
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Insert on accepted_events  (cost=0.00..0.01 rows=0 width=0) (actual time=2.080..2.080 rows=0.00 loops=1)
+   Conflict Resolution: NOTHING
+   Conflict Arbiter Indexes: accepted_events_pkey
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=17 read=19 dirtied=3
+   I/O Timings: shared read=1.828
+   ->  Result  (cost=0.00..0.01 rows=1 width=24) (actual time=0.001..0.001 rows=1.00 loops=1)
+ Planning Time: 0.008 ms
+ Execution Time: 2.089 ms
+(10 rows)
+
+=== processor: recipient
+ recipient_id |         email          | email_enabled | push_enabled | locale 
+--------------+------------------------+---------------+--------------+--------
+       594997 | user594997@example.com | f             | t            | ru
+(1 row)
+
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using recipients_pkey on recipients  (cost=0.43..8.45 rows=1 width=36) (actual time=0.003..0.004 rows=1.00 loops=1)
+   Index Cond: (recipient_id = 594997)
+   Index Searches: 1
+   Buffers: shared hit=4
+ Planning Time: 0.013 ms
+ Execution Time: 0.007 ms
+(6 rows)
+
+=== processor: devices
+                                                                       device_token                                                                       | platform 
+----------------------------------------------------------------------------------------------------------------------------------------------------------+----------
+ 01dc95ed6fb57895cb23f21c0fd3465b01dc95ed6fb57895cb23f21c0fd3465b01dc95ed6fb57895cb23f21c0fd3465b01dc95ed6fb57895cb23f21c0fd3465b01dc95ed6fb57895cb23f21c | android
+ 067af79b1a247b92892f3d0164612ea91e4f581bd3906892ba95b8261393c1a0                                                                                         | ios
+(2 rows)
+
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using recipient_devices_recipient_id_idx on recipient_devices  (cost=0.43..11.22 rows=2 width=131) (actual time=0.004..0.004 rows=2.00 loops=1)
+   Index Cond: (recipient_id = 594997)
+   Index Searches: 1
+   Buffers: shared hit=5
+ Planning Time: 0.013 ms
+ Execution Time: 0.008 ms
+(6 rows)
+
+=== processor: insert notification
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Insert on notifications  (cost=0.00..0.01 rows=0 width=0) (actual time=0.936..0.936 rows=0.00 loops=1)
+   Conflict Resolution: NOTHING
+   Conflict Arbiter Indexes: notifications_pkey
+   Tuples Inserted: 1
+   Conflicting Tuples: 0
+   Buffers: shared hit=6 read=7 dirtied=3
+   I/O Timings: shared read=0.857
+   ->  Result  (cost=0.00..0.01 rows=1 width=180) (actual time=0.001..0.001 rows=1.00 loops=1)
+ Planning Time: 0.010 ms
+ Execution Time: 0.957 ms
+(10 rows)
+
+=== worker: status
+ status  
+---------
+ PENDING
+(1 row)
+
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using notifications_20261128_pkey on notifications_20261128 notifications  (cost=0.29..8.30 rows=1 width=6) (actual time=0.005..0.005 rows=1.00 loops=1)
+   Index Cond: ((notification_id = '6b16a27b-e943-5c97-87c5-1ba5cb6ad557'::uuid) AND (created_at = '2026-11-28 00:14:14.283568+00'::timestamp with time zone))
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning Time: 0.068 ms
+ Execution Time: 0.010 ms
+(6 rows)
+
+=== worker: mark sent
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Update on notifications  (cost=0.29..8.31 rows=0 width=0) (actual time=0.256..0.256 rows=0.00 loops=1)
+   Update on notifications_20261128 notifications_1
+   Buffers: shared hit=29 read=1 dirtied=4
+   I/O Timings: shared read=0.160
+   ->  Index Scan using notifications_20261128_pkey on notifications_20261128 notifications_1  (cost=0.29..8.31 rows=1 width=86) (actual time=0.005..0.005 rows=1.00 loops=1)
+         Index Cond: ((notification_id = '6b16a27b-e943-5c97-87c5-1ba5cb6ad557'::uuid) AND (created_at = '2026-11-28 00:14:14.283568+00'::timestamp with time zone))
+         Filter: (status <> 'SENT'::text)
+         Index Searches: 1
+         Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=10 read=1
+   I/O Timings: shared read=0.056
+ Planning Time: 0.163 ms
+ Execution Time: 0.795 ms
+(14 rows)
+

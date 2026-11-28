@@ -1,0 +1,5 @@
+NOTICE:  database "golden_v2" does not exist, skipping
+NOTICE:  relation "accepted_events" already exists, skipping
+NOTICE:  relation "recipients" already exists, skipping
+NOTICE:  relation "recipient_devices" already exists, skipping
+NOTICE:  relation "notifications" already exists, skipping

@@ -1,0 +1,32 @@
+writer: 2989.9 events/s, WAL 1283 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2990.2     0.63     1.28     5.26   148.72
+deliver            2989.9     1.95     3.54     9.75   156.14
+reader: 2984.6 events/s, WAL - B/event
+script                tps      p50      p95      p99      max  (ms)
+read               2984.6     0.27     0.43     0.77    48.73
+replication lag: max 3.5 ms, avg 0.8 ms, max behind 7624 B
+writer: 3000.1 events/s, WAL 1282 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         2993.8     0.58     0.99      2.8    29.11
+deliver            3000.1     1.73     2.87     6.52    40.15
+reader: 2997.8 events/s, WAL - B/event
+script                tps      p50      p95      p99      max  (ms)
+read               2997.8     0.27      0.4      0.6    27.91
+replication lag: max 1.7 ms, avg 0.5 ms, max behind 13560 B
+writer: 4291.4 events/s, WAL 2414 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         4298.6   921.74  2524.41  2786.65  2845.46
+deliver            4291.4   923.93  2525.04  2787.18  2977.15
+reader: 4492.8 events/s, WAL - B/event
+script                tps      p50      p95      p99      max  (ms)
+read               4492.8     0.31     9.89    17.27    36.99
+replication lag: max 1.4 ms, avg 0.5 ms, max behind 579096 B
+writer: 4486.7 events/s, WAL 2091 B/event
+script                tps      p50      p95      p99      max  (ms)
+api_accept         4495.0      0.8    37.44   154.71    218.7
+deliver            4486.7     2.47    40.98   159.13   222.34
+reader: 4499.0 events/s, WAL - B/event
+script                tps      p50      p95      p99      max  (ms)
+read               4499.0     0.25     0.44     1.02    35.69
+replication lag: max 2.4 ms, avg 0.5 ms, max behind 207832 B

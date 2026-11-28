@@ -1,0 +1,3 @@
+# raw pgbench per-transaction logs (~600 MB); summary.json and pgbench.out of every run are kept
+results/**/log.*
+results/old/

@@ -1,0 +1,93 @@
+pgbench (18.6 (Debian 18.6-1.pgdg12+2))
+transaction type: multiple scripts
+scaling factor: 1
+query mode: prepared
+number of clients: 180
+number of threads: 180
+maximum number of tries: 1
+duration: 60 s
+number of transactions actually processed: 354844
+number of failed transactions: 0 (0.000%)
+latency average = 3.696 ms
+latency stddev = 22.784 ms
+rate limit schedule lag: avg 2.065 (max 480.597) ms
+initial connection time = 897.741 ms
+tps = 5951.616107 (without initial connection time)
+SQL script 1: /bench/scripts/v0/api_accept.sql
+ - weight: 1 (targets 50.0% of total)
+ - 177329 transactions (50.0% of total)
+ - number of transactions actually processed: 177329 (tps = 2974.248212)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 2.874 ms
+ - latency stddev = 20.699 ms
+ - statement latencies in milliseconds and failures:
+         0.001           0 \set ea random(1000000000000000, 9999999999999999)
+         0.000           0 \set eb random(1000000000000000, 9999999999999999)
+         0.178           0 SELECT EXISTS (SELECT 1 FROM accepted_events WHERE event_id = (:ea::text || :eb::text)::uuid);
+         0.610           0 INSERT INTO accepted_events (event_id) VALUES ((:ea::text || :eb::text)::uuid) ON CONFLICT (event_id) DO NOTHING;
+SQL script 2: /bench/scripts/v0/process_deliver.sql
+ - weight: 1 (targets 50.0% of total)
+ - 177426 transactions (50.0% of total)
+ - number of transactions actually processed: 177426 (tps = 2975.875143)
+ - number of failed transactions: 0 (0.000%)
+ - latency average = 4.519 ms
+ - latency stddev = 24.670 ms
+ - statement latencies in milliseconds and failures:
+         0.001           0 \set rid random(1, 1290000)
+         0.000           0 \set ea random(1000000000000000, 9999999999999999)
+         0.000           0 \set eb random(1000000000000000, 9999999999999999)
+         0.000           0 \set has_email :rid % 2 = 0
+         0.000           0 \set has_push :rid % 5 <> 0
+         0.000           0 \set has_push2 :has_push and :rid % 2 = 1
+         0.000           0 \set n1 random(1000000000000000, 9999999999999999)
+         0.000           0 \set n2 random(1000000000000000, 9999999999999999)
+         0.000           0 \set n3 random(1000000000000000, 9999999999999999)
+         0.000           0 \set nb random(1000000000000000, 9999999999999999)
+         0.173           0 SELECT recipient_id, email, email_enabled, push_enabled, locale FROM recipients WHERE recipient_id = :rid 
+         0.119           0 SELECT device_token, platform FROM recipient_devices WHERE recipient_id = :rid 
+         0.001           0 \if :has_email or :has_push
+         0.085           0 BEGIN;
+         0.001           0 \if :has_email
+         0.156           0 INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES ((:n1::text || :nb::text)::uuid, (:ea::te
+         0.000           0 \endif
+         0.000           0 \if :has_push
+         0.170           0 INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES ((:n2::text || :nb::text)::uuid, (:ea::te
+         0.000           0 \endif
+         0.000           0 \if :has_push2
+         0.155           0 INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES ((:n3::text || :nb::text)::uuid, (:ea::te
+         0.000           0 \endif
+         0.572           0 COMMIT;
+         0.000           0 \endif
+         0.000           0 \if :has_email
+         0.000           0 \set fail random(1, 100) <= 5
+         0.116           0 SELECT status FROM notifications WHERE notification_id = (:n1::text || :nb::text)::uuid;
+         0.001           0 \if :fail
+         0.649           0 UPDATE notifications SET status = 'RETRYING', attempts = 1, last_error = 'provider returned 500' WHERE notification_id = (:n1::
+         0.133           0 SELECT status FROM notifications WHERE notification_id = (:n1::text || :nb::text)::uuid;
+         0.717           0 UPDATE notifications SET status = 'SENT', attempts = 2, last_error = NULL, sent_at = now() WHERE notification_id = (:n1::text |
+         0.000           0 \else
+         0.591           0 UPDATE notifications SET status = 'SENT', attempts = 1, last_error = NULL, sent_at = now() WHERE notification_id = (:n1::text |
+         0.000           0 \endif
+         0.000           0 \endif
+         0.000           0 \if :has_push
+         0.000           0 \set fail random(1, 100) <= 5
+         0.110           0 SELECT status FROM notifications WHERE notification_id = (:n2::text || :nb::text)::uuid;
+         0.001           0 \if :fail
+         0.756           0 UPDATE notifications SET status = 'RETRYING', attempts = 1, last_error = 'provider returned 500' WHERE notification_id = (:n2::
+         0.122           0 SELECT status FROM notifications WHERE notification_id = (:n2::text || :nb::text)::uuid;
+         0.666           0 UPDATE notifications SET status = 'SENT', attempts = 2, last_error = NULL, sent_at = now() WHERE notification_id = (:n2::text |
+         0.000           0 \else
+         0.619           0 UPDATE notifications SET status = 'SENT', attempts = 1, last_error = NULL, sent_at = now() WHERE notification_id = (:n2::text |
+         0.000           0 \endif
+         0.000           0 \endif
+         0.000           0 \if :has_push2
+         0.000           0 \set fail random(1, 100) <= 5
+         0.112           0 SELECT status FROM notifications WHERE notification_id = (:n3::text || :nb::text)::uuid;
+         0.001           0 \if :fail
+         0.738           0 UPDATE notifications SET status = 'RETRYING', attempts = 1, last_error = 'provider returned 500' WHERE notification_id = (:n3::
+         0.149           0 SELECT status FROM notifications WHERE notification_id = (:n3::text || :nb::text)::uuid;
+         0.724           0 UPDATE notifications SET status = 'SENT', attempts = 2, last_error = NULL, sent_at = now() WHERE notification_id = (:n3::text |
+         0.000           0 \else
+         0.608           0 UPDATE notifications SET status = 'SENT', attempts = 1, last_error = NULL, sent_at = now() WHERE notification_id = (:n3::text |
+         0.000           0 \endif
+         0.000           0 \endif

@@ -2,6 +2,8 @@
 
 Backend for High-Loaded Environments, SIS #2: implementation of the Notification Service designed in SIS #1.
 
+SIS #3, database tuning of this service: [db-tuning/](db-tuning/README.md).
+
 The service accepts events from other services (producers), turns them into email and push notifications and delivers them to providers (SES, FCM, APNs) with retries. Delivery guarantee: at-least-once.
 
 ## Architecture

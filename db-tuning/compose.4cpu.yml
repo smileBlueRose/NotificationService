@@ -1,0 +1,16 @@
+# Same primary with the resources of primary + replica together (4 CPU, 8 GB, shared_buffers 25 % = 2 GB):
+# the fair baseline for v5. Usage: podman-compose -f compose.yml -f compose.4cpu.yml up -d --force-recreate postgres
+services:
+  postgres:
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=2GB
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - track_io_timing=on
+    cpus: 4
+    mem_limit: 8g

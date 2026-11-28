@@ -1,0 +1,13 @@
+367643	0.029	2.180	UPDATE notifications SET status = 'SENT', attempts = 1, last_error = NULL, sent_at = now() WHERE notification_id = ($1::
+280880	0.032	4.498	INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES (($1::text || $2::text)::uuid, ($3
+385957	0.013	10.817	SELECT status FROM notifications WHERE notification_id = ($1::text || $2::text)::uuid
+215962	0.020	4.934	INSERT INTO accepted_events (event_id) VALUES (($1::text || $2::text)::uuid) ON CONFLICT (event_id) DO NOTHING
+216220	0.013	1.620	SELECT device_token, platform FROM recipient_devices WHERE recipient_id = $1
+86763	0.031	1.232	INSERT INTO notifications (notification_id, event_id, channel, target, status) VALUES (($1::text || $2::text)::uuid, ($3
+216220	0.012	8.178	SELECT recipient_id, email, email_enabled, push_enabled, locale FROM recipients WHERE recipient_id = $1
+215962	0.011	1.479	SELECT EXISTS (SELECT 1 FROM accepted_events WHERE event_id = ($1::text || $2::text)::uuid)
+18314	0.029	1.264	UPDATE notifications SET status = 'RETRYING', attempts = 1, last_error = 'provider returned 500' WHERE notification_id =
+1	0.106	0.106	SELECT pg_stat_statements_reset()
+2	0.009	0.011	SELECT num_timed || $1 || num_requested FROM pg_stat_checkpointer
+1	0.012	0.012	SELECT pg_current_wal_lsn()
+1	0.007	0.007	SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), $1)
